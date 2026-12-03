@@ -8,7 +8,7 @@ namespace Mash.GUI.MNXArchiver.Plugins.Image.Webp;
 internal static unsafe class NativeExports {
     // These exports share ABI 1 with MNXArchiver's native image provider loader.
     private static readonly ImageProviderDescription Description =
-        new ImageProviderDescription("webp", "WebP", "1.0.2", "2.0.0", "2.1.999", [".webp"]);
+        new ImageProviderDescription("webp", "WebP", "2.0.0", "2.0.0", "3.0.999", [".webp"]);
 
     [UnmanagedCallersOnly(EntryPoint = "mnx_image_provider_abi_version", CallConvs = [typeof(CallConvCdecl)])]
     public static uint GetAbiVersion() {

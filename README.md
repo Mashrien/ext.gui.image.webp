@@ -6,7 +6,12 @@ Decode static lossy and lossless WebP images, including alpha, directly to premu
 
 ## Install
 
-Version 1.0.2 supports MNXArchiver 2.0.0 through 2.1.999 and uses native ABI 1.
+Version 2.0.0 requires an **x86-64-v3 CPU and OS support for AVX2** with
+its default Linux x64 and Windows x64 NativeAOT builds. AVX-512 is not enabled
+or required by this target. Use **MNXArchiver 3.0** to load plugin 2.0 releases;
+earlier stock hosts only accept plugin 1.0 releases. Native ABI 1 is unchanged.
+
+The descriptor accepts MNXArchiver 2.0.0 through 3.0.999.
 Download the ZIP for your OS and CPU architecture, extract `ext.gui.image.webp.mnxp`,
 and place it in the plugin folder. When upgrading, replace the earlier WebP plugin file. In MNXArchiver use **Help → Open Plugins Dir**
 to open that folder and **Help → About** to confirm the extension loaded after restarting.
@@ -18,6 +23,11 @@ Install [MNXArchiver](https://github.com/Mashrien/MNXArchiver) and the
 [MNXFile engine](https://github.com/Mashrien/MNXFile) separately.
 
 ## Build
+
+The `x86-64-v3` target applies only to `linux-x64` and `win-x64` NativeAOT
+builds and respects an explicit `IlcInstructionSet` override. For a baseline
+x64 build use `dotnet publish -c Release -r linux-x64 -p:IlcInstructionSet=x86-64`
+(or `win-x64` on Windows). Other architectures retain their compiler defaults.
 
 Use the .NET 10 SDK and the platform’s NativeAOT toolchain. NuGet restores
 SkiaSharp 3.119.4 and the NativeAOT compiler pack (at least 10.0.14).
